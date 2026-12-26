@@ -1,0 +1,32 @@
+<h2>{{ editingId ? 'Edit Student' : 'Add Student' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>Full Name</label>
+  <input type="text" formControlName="fullName" placeholder="Enter full name">
+  <small *ngIf="form.get('fullName')?.touched && form.get('fullName')?.invalid">
+    Name is required (minimum 3 letters)
+  </small>
+
+  <label>Email</label>
+  <input type="email" formControlName="email" placeholder="Enter email">
+  <small *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+    Enter a valid email
+  </small>
+
+  <label>Course</label>
+  <input type="text" formControlName="course" placeholder="Enter course">
+  <small *ngIf="form.get('course')?.touched && form.get('course')?.invalid">
+    Course is required
+  </small>
+
+  <label>Age</label>
+  <input type="number" formControlName="age" placeholder="Enter age">
+  <small *ngIf="form.get('age')?.touched && form.get('age')?.invalid">
+    Age must be between 15 and 60
+  </small>
+
+  <div class="buttons">
+    <button type="submit">{{ editingId ? 'Update' : 'Add Student' }}</button>
+    <button type="button" *ngIf="editingId" (click)="onCancel()">Cancel</button>
+  </div>
+</form>

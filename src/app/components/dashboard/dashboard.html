@@ -1,0 +1,36 @@
+<h1>My Campus</h1>
+<p>Student Management System</p>
+<div class="stats">
+  <div class="card">
+    <h3>{{ students.length }}</h3>
+    <p>Total Students</p>
+  </div>
+  <div class="card">
+    <h3>Active</h3>
+    <p>System Status</p>
+  </div>
+  <div class="card">
+    <h3>CRUD</h3>
+    <p>Add, Edit, Delete, Search</p>
+  </div>
+</div>
+
+<p class="message" *ngIf="message">{{ message }}</p>
+
+<input
+  type="text"
+  placeholder="Search by name, email or course"
+  [(ngModel)]="searchText"
+  (input)="onSearch()">
+
+<app-student-form
+  [editingStudent]="editingStudent"
+  (save)="onSave($event)"
+  (cancelEdit)="onCancelEdit()">
+</app-student-form>
+
+<app-student-list
+  [students]="students"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)">
+</app-student-list>

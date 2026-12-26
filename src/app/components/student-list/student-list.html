@@ -1,0 +1,29 @@
+<h2>Student List</h2>
+
+<p *ngIf="students.length === 0">No students found.</p>
+
+<table *ngIf="students.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Full Name</th>
+      <th>Email</th>
+      <th>Course</th>
+      <th>Age</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let student of students">
+      <td>{{ student.id }}</td>
+      <td>{{ student.fullName }}</td>
+      <td>{{ student.email }}</td>
+      <td>{{ student.course }}</td>
+      <td>{{ student.age }}</td>
+      <td>
+        <button (click)="onEdit(student)">Edit</button>
+        <button (click)="onDelete(student)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

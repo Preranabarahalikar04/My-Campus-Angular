@@ -1,0 +1,8 @@
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,42,92,0.10); }
+th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #0f2a5c; color: white; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+tr:nth-child(even) { background: #f8fafc; }
+tr:hover { background: #eff6ff; }
+button { margin-right: 6px; padding: 7px 14px; border: none; border-radius: 6px; cursor: pointer; color: white; font-weight: 600; }
+button:first-child { background: #f59e0b; }
+button:last-child { background: #ef4444; }
